@@ -1,0 +1,47 @@
+services:
+  redis-clone-1:
+    build: .
+    container_name: redis-clone-1
+    environment:
+      REDIS_CLONE_HOST: 0.0.0.0
+      REDIS_CLONE_PORT: 6379
+      REDIS_CLONE_APPEND_ONLY_FILE: /data/appendonly.aof
+      SERVER_PORT: 8080
+    ports:
+      - "6379:6379"
+      - "8080:8080"
+    volumes:
+      - redis-clone-1-data:/data
+
+  redis-clone-2:
+    build: .
+    container_name: redis-clone-2
+    environment:
+      REDIS_CLONE_HOST: 0.0.0.0
+      REDIS_CLONE_PORT: 6379
+      REDIS_CLONE_APPEND_ONLY_FILE: /data/appendonly.aof
+      SERVER_PORT: 8080
+    ports:
+      - "6380:6379"
+      - "8081:8080"
+    volumes:
+      - redis-clone-2-data:/data
+
+  redis-clone-3:
+    build: .
+    container_name: redis-clone-3
+    environment:
+      REDIS_CLONE_HOST: 0.0.0.0
+      REDIS_CLONE_PORT: 6379
+      REDIS_CLONE_APPEND_ONLY_FILE: /data/appendonly.aof
+      SERVER_PORT: 8080
+    ports:
+      - "6381:6379"
+      - "8082:8080"
+    volumes:
+      - redis-clone-3-data:/data
+
+volumes:
+  redis-clone-1-data:
+  redis-clone-2-data:
+  redis-clone-3-data:
